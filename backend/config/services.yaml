@@ -1,0 +1,77 @@
+# yaml-language-server: $schema=../vendor/symfony/routing/Loader/schema/routing.schema.json
+# This file is the entry point to configure your own services.
+# Files in the packages/ subdirectory configure your dependencies.
+# See also https://symfony.com/doc/current/service_container/import.html
+
+# Put parameters here that don't need to change on each machine where the app is deployed
+# https://symfony.com/doc/current/best_practices.html#use-parameters-for-application-configuration
+parameters:
+    app.python_embedding_server_url: '%env(PYTHON_EMBEDDING_SERVER_URL)%'
+    # Допуск косинусного расстояния (1 - similarity) для IoT-идентификации.
+    app.identify_cosine_tolerance: '%env(float:IDENTIFY_COSINE_TOLERANCE)%'
+
+services:
+    # default configuration for services in *this* file
+    _defaults:
+        autowire: true      # Automatically injects dependencies in your services.
+        autoconfigure: true # Automatically registers your services as commands, event subscribers, etc.
+
+    # makes classes in src/ available to be used as services
+    # this creates a service per class whose id is the fully-qualified class name
+    App\:
+        resource: '../src/'
+
+    App\Common\DatabaseConnectionInterface:
+        class: App\Common\ConnectionProvider
+
+    App\Common\Services\EmbProviderInterface:
+        class: App\Common\Services\EmbProvider
+        arguments:
+            $pythonServerUrl: '%app.python_embedding_server_url%'
+
+    App\User\Infrastructure\UserRepositoryInterface:
+        class: App\User\Infrastructure\PdoUserRepository
+
+    App\User\Infrastructure\UserQueryServiceInterface:
+        class: App\User\Infrastructure\PdoUserQueryService
+
+    App\User\Service\UserServiceInterface:
+        class: App\User\Service\UserService
+
+    App\User\Api\UserApiServiceInterface:
+        class: App\User\Api\UserApiService
+
+    App\Permissions\Infrastructure\PermissionQueryServiceInterface:
+        class: App\Permissions\Infrastructure\PdoPermissionQueryService
+
+    App\Permissions\Infrastructure\PermissionRepositoryInterface:
+        class: App\Permissions\Infrastructure\PdoPermissionRepository
+
+    App\Permissions\Service\PermissionServiceInterface:
+        class: App\Permissions\Service\PermissionService
+
+    App\Rooms\Infrastructure\RoomQueryServiceInterface:
+        class: App\Rooms\Infrastructure\PdoRoomQueryService
+
+    App\Rooms\Infrastructure\RoomRepositoryInterface:
+        class: App\Rooms\Infrastructure\PdoRoomRepository
+
+    App\Admin\Infrastructure\IdentifyLogRepositoryInterface:
+        class: App\Admin\Infrastructure\PdoIdentifyLogRepository
+
+    # Mercure publisher for real-time identify logs
+    App\Mercure\MercureJwtFactory:
+        arguments:
+            $secret: '%env(MERCURE_JWT_KEY)%'
+
+    App\Controller\DeviceController:
+        arguments:
+            $publicHubUrl: '%env(MERCURE_PUBLIC_URL)%'
+
+    App\Mercure\MercurePublisherInterface:
+        class: App\Mercure\MercurePublisher
+        arguments:
+            $hubUrl: '%env(MERCURE_PUBLISH_URL)%'
+
+    # add more service definitions when explicit configuration is needed
+    # please note that last definitions always *replace* previous ones

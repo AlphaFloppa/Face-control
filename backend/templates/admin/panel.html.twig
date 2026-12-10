@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Административная панель — Face Control</title>
+<link rel="stylesheet" href="/assets/admin/css/style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<!-- ================= SIDEBAR ================= -->
+<aside class="sidebar">
+    <nav id="nav">
+        <a href="#dashboard" data-page="dashboard">🏠 Главная панель</a>
+        <a href="#students"  data-page="students">👥 Управление студентами</a>
+        <a href="#permissions" data-page="permissions">✅ Разрешения и ограничения</a>
+        <a href="#locations" data-page="locations">📍 Добавление локаций</a>
+        <a href="#requests" data-page="requests">📝 Заявки на регистрацию</a>
+        <a href="#log" data-page="log">🕐 История доступа</a>
+        <a href="#devices" data-page="devices">💻 Управление устройствами</a>
+    </nav>
+
+    <div class="bottom-links">
+        <a href="/logout">↩ Выйти</a>
+    </div>
+</aside>
+
+<!-- ================= MAIN ================= -->
+<main class="main">
+
+    <header class="topbar">
+        <div>
+            <h2 id="page-title">Административная панель</h2>
+            <p class="subtitle" id="page-subtitle">
+                Разработка системы контроля доступа с распознаванием лиц<br>
+                на базе Edge-устройства и серверной платформы
+            </p>
+        </div>
+        <div class="topbar-right">
+            <div class="user">
+                <div>
+                    <b>{{ admin_login }}</b><br>
+                    <small>{{ admin_role }} ▾</small>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ============ КОНТЕЙНЕР ДЛЯ СТРАНИЦ ============ -->
+    <div id="page-container"><!-- сюда рендерятся страницы --></div>
+
+</main>
+
+<!-- ============ МОДАЛЬНОЕ ОКНО (универсальное) ============ -->
+<div class="modal-overlay" id="modal" hidden>
+    <div class="modal">
+        <div class="modal-header">
+            <h3 id="modal-title">Заголовок</h3>
+            <button class="modal-close" onclick="closeModal()">✕</button>
+        </div>
+        <div class="modal-body" id="modal-body"><!-- поля формы --></div>
+        <div class="modal-footer" id="modal-footer"><!-- кнопки --></div>
+    </div>
+</div>
+
+<!-- ============ TOAST-уведомления ============ -->
+<div id="toast-container"></div>
+
+<script src="/assets/admin/js/router.js"></script>
+<script src="/assets/admin/js/app.js"></script>
+</body>
+</html>

@@ -1,13 +1,29 @@
-# Created by venv; see https://docs.python.org/3/library/venv.html
-bin/
-include/
-lib/
-lib64
-pyvenv.cfg
-=4.5.4
 __pycache__/
 *.py[cod]
 *.egg-info/
 .pytest_cache/
-models/
-.jpg
+.venv/
+venv/
+
+/IoT/bin/
+/IoT/include/
+/IoT/lib/
+/IoT/lib64
+/IoT/pyvenv.cfg
+/IoT/=4.5.4
+
+# Большая ArcFace-модель монтируется в контейнер и в git не хранится.
+# Лёгкая YuNet-модель (models/face_detection_yunet_2023mar.onnx) остаётся в git.
+/models/arcface.onnx
+
+/IoT/devices.json
+/IoT/devices.json.tmp
+/IoT/devices.lock
+
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+*.log

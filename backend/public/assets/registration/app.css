@@ -1,0 +1,302 @@
+#app {
+  width: 100%;
+  max-width: none;
+  border-inline: none;
+  padding-bottom: 0;
+}
+
+.app-header {
+  padding: 16px 24px 0;
+  text-align: left;
+}
+
+.app-header h1 {
+  font-size: 32px;
+  letter-spacing: -0.8px;
+  margin: 0 0 6px;
+}
+
+.app-header p {
+  max-width: 72ch;
+  font-size: 15px;
+}
+
+/* Канвас и стопка индикаторов: по центру по вертикали, gap 30px. */
+.enroll {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  padding: 16px 24px 24px;
+  box-sizing: border-box;
+  text-align: left;
+}
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* Высота — 80% экрана, ширина — по пропорциям камеры. */
+.video-wrap {
+  --video-h: min(80vh, calc((100vw - 300px) / var(--video-aspect, 1.7778)));
+  position: relative;
+  flex: none;
+  height: var(--video-h);
+  width: calc(var(--video-h) * var(--video-aspect, 1.7778));
+  border-radius: 12px;
+  overflow: hidden;
+  background: #000;
+  border: 1px solid var(--border);
+}
+
+.video-wrap video,
+.video-wrap canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.video-wrap video {
+  transform: scaleX(-1);
+}
+
+.video-wrap canvas {
+  pointer-events: none;
+  transform: scaleX(-1);
+}
+
+.status {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.62);
+  color: #fff;
+  font-size: 15px;
+  line-height: 120%;
+  backdrop-filter: blur(4px);
+}
+
+.status[data-kind="ok"] {
+  background: rgba(22, 101, 52, 0.85);
+}
+
+.status[data-kind="warn"] {
+  background: rgba(146, 64, 14, 0.85);
+}
+
+.status[data-kind="error"] {
+  background: rgba(153, 27, 27, 0.9);
+}
+
+.status[data-kind="progress"] {
+  background: rgba(88, 28, 135, 0.85);
+}
+
+.yaw-meter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.yaw-track {
+  position: relative;
+  flex: 1;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    #05d7be 0%,
+    #3f3f46 34%,
+    #3f3f46 66%,
+    #39d705 100%
+  );
+}
+
+.yaw-front {
+  position: absolute;
+  left: 40%;
+  top: -3px;
+  width: 20%;
+  height: 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+#yaw-marker {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.45);
+  transition: left 0.08s linear;
+}
+
+/* Узкая стопка индикаторов и форма под ней. */
+.panel {
+  flex: none;
+  width: 190px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.shots {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.shots li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--social-bg);
+  color: var(--text-h);
+  font-size: 15px;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.shots li.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-bg);
+}
+
+/* Заглушка кропа: красный — не готов, зелёный — готов. */
+.dot {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ef4444;
+  transition: background 0.15s;
+}
+
+.shots li.ready .dot {
+  background: #22c55e;
+}
+
+.slot-label {
+  font-weight: 500;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.field input {
+  font: inherit;
+  font-size: 15px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-h);
+}
+
+.field input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.actions button {
+  font: inherit;
+  font-size: 15px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  transition:
+    opacity 0.15s,
+    box-shadow 0.15s;
+}
+
+.actions button:hover:not(:disabled) {
+  box-shadow: var(--shadow);
+}
+
+.actions button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.actions button.secondary {
+  background: transparent;
+  border-color: var(--border);
+  color: var(--text-h);
+}
+
+.upload-status {
+  font-size: 13px;
+  min-height: 1.2em;
+}
+
+.upload-status[data-kind="ok"] {
+  color: #16a34a;
+}
+
+.upload-status[data-kind="error"] {
+  color: #dc2626;
+}
+
+/* На узких экранах стопка уходит под канвас. */
+@media (max-width: 900px) {
+  .enroll {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 20px;
+  }
+
+  .video-wrap {
+    height: auto;
+    width: 100%;
+    aspect-ratio: var(--video-aspect, 16 / 9);
+  }
+
+  .stage {
+    width: 100%;
+  }
+
+  .panel {
+    width: 100%;
+    max-width: 360px;
+  }
+}

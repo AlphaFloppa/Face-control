@@ -1,0 +1,82 @@
+name: facecontrol
+
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: postgres-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: facecontrol
+      POSTGRES_USER: facecontrol
+      POSTGRES_PASSWORD: facecontrol
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Скрипты выполняются по алфавиту только при пустом volume.
+      - ./docker/postgres/01-extension.sql:/docker-entrypoint-initdb.d/01-extension.sql:ro
+      - ./backend/config/db.config.sql:/docker-entrypoint-initdb.d/02-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U facecontrol -d facecontrol"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  mercure:
+    image: dunglas/mercure:v0.16.1
+    container_name: mercure-hub
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    environment:
+      SERVER_NAME: ":80"
+      MERCURE_PUBLISHER_JWT_KEY: "dev-mercure-secret-change-me-32-bytes-min"
+      MERCURE_SUBSCRIBER_JWT_KEY: "dev-mercure-secret-change-me-32-bytes-min"
+      # EventSource приходит из браузера на localhost:8000.
+      MERCURE_EXTRA_DIRECTIVES: |
+        cors_origins http://127.0.0.1:8000 http://localhost:8000
+
+  arcface:
+    build:
+      context: .
+      dockerfile: docker/arcface/Dockerfile
+    container_name: arcface-python-server
+    restart: unless-stopped
+    environment:
+      ARCFACE_MODEL: /models/arcface.onnx
+      ARCFACE_PORT: "8001"
+    volumes:
+      - ./models:/models:ro
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8001/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  php:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    container_name: symfony-web
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    env_file:
+      - ./backend/.env.docker
+    volumes:
+      # Горячая правка кода в dev-режиме.
+      - ./backend:/app
+      # vendor и var держим в volume'ах, чтобы не смешивать с хостом.
+      - php_vendor:/app/vendor
+      - php_var:/app/var
+    depends_on:
+      db:
+        condition: service_healthy
+      arcface:
+        condition: service_healthy
+      mercure:
+        condition: service_started
+
+volumes:
+  pgdata:
+  php_vendor:
+  php_var:

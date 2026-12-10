@@ -1,0 +1,119 @@
+# yaml-language-server: $schema=../vendor/symfony/routing/Loader/schema/routing.schema.json
+
+api_users_list:
+    path: /api/users
+    controller: App\Controller\UserApiController::index
+    methods: [GET]
+
+api_user_show:
+    path: /api/users/{id}
+    controller: App\Controller\UserApiController::show
+    methods: [GET]
+
+api_user_update:
+    path: /api/users/{id}
+    controller: App\Controller\UserApiController::update
+    methods: [PUT]
+
+api_user_delete:
+    path: /api/users/{id}
+    controller: App\Controller\UserApiController::delete
+    methods: [DELETE]
+
+api_user_confirm:
+    path: /api/users/{id}/confirm
+    controller: App\Controller\UserApiController::confirm
+    methods: [PATCH]
+
+api_room_show:
+    path: /api/rooms
+    controller: App\Controller\RoomApiController::show
+    methods: [GET]
+
+api_locations:
+    path: /api/locations
+    controller: App\Controller\PermissionApiController::locations
+    methods: [GET]
+
+api_location_create:
+    path: /api/locations
+    controller: App\Controller\LocationApiController::create
+    methods: [POST]
+
+api_location_update:
+    path: /api/locations/{id}
+    controller: App\Controller\LocationApiController::update
+    methods: [PATCH]
+
+api_location_delete:
+    path: /api/locations/{id}
+    controller: App\Controller\LocationApiController::delete
+    methods: [DELETE]
+
+api_permissions_list:
+    path: /api/permissions
+    controller: App\Controller\PermissionApiController::index
+    methods: [GET]
+
+api_user_permissions_show:
+    path: /api/users/{id}/permissions
+    controller: App\Controller\PermissionApiController::show
+    methods: [GET]
+
+api_user_permissions_update:
+    path: /api/users/{id}/permissions
+    controller: App\Controller\PermissionApiController::update
+    methods: [PUT]
+
+app_register_page:
+    path: /register
+    controller: App\Controller\RegistrationController::index
+    methods: [GET]
+
+app_user_register:
+    path: /register
+    controller: App\Controller\UserApiController::register
+    methods: [POST]
+
+api_identify:
+    path: /api/identify
+    controller: App\Controller\UserApiController::identify
+    methods: [POST]
+
+api_admin_logs:
+    path: /api/admin/logs
+    controller: App\Controller\AdminLogController::index
+    methods: [GET]
+
+api_devices_mercure:
+    path: /api/devices/mercure
+    controller: App\Controller\DeviceController::mercure
+    methods: [GET]
+
+api_device_ping:
+    path: /api/devices/{id}/ping
+    controller: App\Controller\DeviceController::ping
+    methods: [POST]
+
+app_login:
+    path: /login
+    controller: App\Controller\LoginController::login
+
+app_logout:
+    path: /logout
+    controller: App\Controller\LoginController::logout
+
+# HTML админки отдаётся через Symfony, чтобы работал firewall.
+# Статика (/assets/admin/*) остаётся статической и обходит firewall — это безопасно,
+# все данные берутся из защищённых /api/*.
+app_admin:
+    path: /admin
+    controller: App\Controller\AdminPanelController::index
+
+app_admin_html:
+    path: /admin/index.html
+    controller: App\Controller\AdminPanelController::index
+
+app_admin_slash:
+    path: /admin/
+    controller: App\Controller\AdminPanelController::index

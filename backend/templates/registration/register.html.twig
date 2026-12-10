@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Регистрация — Face Control</title>
+  </head>
+  <body>
+    <div id="app">
+      <header class="app-header">
+        <h1>Регистрация сотрудника</h1>
+        <p>
+          Соберите три выровненных снимка лица 112×112: анфас и два поворота
+          головы. Снимки уходят на сервер вместе с ФИО.
+        </p>
+      </header>
+
+      <main class="enroll">
+        <section class="stage">
+          <div class="video-wrap">
+            <video id="video" autoplay playsinline muted></video>
+            <canvas id="canvas"></canvas>
+            <div id="status" class="status" data-kind="info">
+              Запуск камеры…
+            </div>
+          </div>
+
+          <div class="yaw-meter">
+            <span>влево</span>
+            <div class="yaw-track">
+              <div class="yaw-front"></div>
+              <div id="yaw-marker"></div>
+            </div>
+            <span>вправо</span>
+          </div>
+        </section>
+
+        <aside class="panel">
+          <ul class="shots">
+            <li data-target="front">
+              <span class="dot"></span>
+              <span class="slot-label">Анфас</span>
+            </li>
+            <li data-target="left">
+              <span class="dot"></span>
+              <span class="slot-label">Вид слева</span>
+            </li>
+            <li data-target="right">
+              <span class="dot"></span>
+              <span class="slot-label">Вид справа</span>
+            </li>
+          </ul>
+
+          <label class="field">
+            ФИО
+            <input
+              id="name"
+              type="text"
+              autocomplete="name"
+              placeholder="Иванов Иван (отчество игнорируется)"
+            />
+          </label>
+
+          <div class="actions">
+            <button id="submit" type="button" disabled>
+              Отправить на сервер
+            </button>
+            <button id="reset" type="button" class="secondary">Сбросить</button>
+          </div>
+
+          <p id="upload-status" class="upload-status" data-kind="info"></p>
+        </aside>
+      </main>
+    </div>
+
+    <link rel="stylesheet" href="/assets/registration/style.css">
+    <link rel="stylesheet" href="/assets/registration/app.css">
+    <script type="module" src="/assets/registration/main.js"></script>
+  </body>
+</html>

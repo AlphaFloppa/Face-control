@@ -1,0 +1,15 @@
+# Контекст сборки — корень репозитория.
+.git
+.gitignore
+**/.git
+**/node_modules
+**/vendor
+**/__pycache__
+**/*.pyc
+backend/var
+backend/.env.local
+models
+IoT/lib
+IoT/devices.json
+IoT/devices.lock
+README.md
