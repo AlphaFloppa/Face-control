@@ -651,7 +651,7 @@ Router.register(
                                 l.name && l.surname
                                     ? l.surname + " " + l.name
                                     : l.userid || "—";
-                            const room = l.roomid ? l.roomid.slice(0, 8) : "—";
+                            const room = l.room || "—";
                             return `
                         <tr>
                             <td>${escapeHtml(student)}</td>
@@ -1754,7 +1754,7 @@ Router.register(
                     l.name && l.surname
                         ? l.surname + " " + l.name
                         : l.userid || "—";
-                const room = l.roomid ? l.roomid.slice(0, 8) : "—";
+                const room = l.room || "—";
                 const st = statusMap[l.status] || {
                     label: l.status,
                     class: "",
@@ -1850,7 +1850,7 @@ Router.register(
                     l.name && l.surname
                         ? l.surname + " " + l.name
                         : l.userid || "—";
-                const room = l.roomid ? l.roomid : "—";
+                const room = l.room || "—";
                 const st = statusMap[l.status] || { label: l.status };
                 const sim =
                     l.similarity !== null && l.similarity !== undefined

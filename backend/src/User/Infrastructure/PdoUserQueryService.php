@@ -34,7 +34,10 @@ final class PdoUserQueryService implements UserQueryServiceInterface
     public function findAllEmbeddings(): array
     {
         $stmt = $this->connection->getPdo()->query(
-            'SELECT userid, emb::text AS emb FROM emb'
+            'SELECT e.userid, e.emb::text AS emb
+             FROM emb e
+             INNER JOIN "user" u ON u.id = e.userid
+             WHERE u.confirmed = TRUE'
         );
 
         $rows = [];

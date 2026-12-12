@@ -11,7 +11,8 @@ interface UserQueryServiceInterface
     public function findAll(): array;
 
     /**
-     * All stored face embeddings: one row per user (averaged vector).
+     * Face embeddings of confirmed users only: one row per user (averaged vector).
+     * Unconfirmed registrations must not be identified by the access point.
      *
      * @return list<array{userid: string, embedding: list<float>}>
      */
